@@ -81,7 +81,9 @@ public class SecurityConfig {
             .cors(Customizer.withDefaults())
             .csrf(AbstractHttpConfigurer::disable)
             .exceptionHandling(exception ->
-                exception.authenticationEntryPoint(unauthorizedHandler))
+                exception.authenticationEntryPoint(unauthorizedHandler)
+                    .accessDeniedHandler((request, response, denied) ->
+                        response.setStatus(403)))
             .sessionManagement(session ->
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authenticationProvider(authenticationProvider)
