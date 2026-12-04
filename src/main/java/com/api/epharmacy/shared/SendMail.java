@@ -29,6 +29,15 @@ public class SendMail {
 	
 	@Value("${gmail.Password}")
     private String password;
+
+    @Value("${mail.HostDomain:localhost}")
+    private String hostDomain;
+
+    @Value("${mail.smtp.port:587}")
+    private String smtpPort;
+
+    @Value("${mail.enabled:false}")
+    private boolean mailEnabled;
 	
 	/*
 	 * @Value("${mail.HostDomain}") private String hostDomain;
@@ -36,12 +45,16 @@ public class SendMail {
 	
 	public String sendMail(SendEmailRequestModel sendMail) throws AddressException, MessagingException, IOException {
 		
-		String returnValue = "";
+		if (!mailEnabled) {
+            return "Mail Disabled";
+        }
+
+        String returnValue = "";
 		Properties props = new Properties();
 		props.put("mail.smtp.auth", "true");
 		props.put("mail.smtp.starttls.enable", "true");
-		props.put("mail.smtp.host", "mail.medcoanalytics.com");
-		props.put("mail.smtp.port", "587");
+		props.put("mail.smtp.host", hostDomain);
+		props.put("mail.smtp.port", smtpPort);
 		
 		Session session = Session.getInstance(props, 
 		 new jakarta.mail.Authenticator() {
